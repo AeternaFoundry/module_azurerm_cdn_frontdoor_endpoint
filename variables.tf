@@ -29,6 +29,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.cdn_frontdoor_endpoints : (
+        can(regex("^[\\da-zA-Z][-\\da-zA-Z]{0,44}[\\da-zA-Z]$", v.name))
+      )
+    ])
+    error_message = "must be between 2 and 46 characters in length, begin with a letter or number, end with a letter or number and may contain only letters, numbers and hyphens"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_frontdoor_endpoints : (
         can(regex("^(/[^/]+/[^/]+)+$", v.cdn_frontdoor_profile_id))
       )
     ])
@@ -42,6 +50,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
